@@ -56,8 +56,8 @@ class SecurityHeaders
             return implode('; ', [
                 "default-src 'self'",
                 "script-src 'self' 'nonce-{$nonce}' {$httpOrigins}",
-                "style-src 'self' 'unsafe-inline' https://fonts.bunny.net {$httpOrigins}",
-                "font-src 'self' https://fonts.bunny.net {$httpOrigins} data:",
+                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net {$httpOrigins}",
+                "font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net {$httpOrigins} data:",
                 "img-src 'self' data: blob: {$httpOrigins}",
                 "connect-src 'self' {$httpOrigins} {$wsOrigins}",
                 "frame-ancestors 'self'",
@@ -68,7 +68,7 @@ class SecurityHeaders
             ]).';';
         }
 
-        return "default-src 'self'; script-src 'self' 'nonce-{$nonce}'; style-src 'self' https://fonts.bunny.net; font-src 'self' https://fonts.bunny.net; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self';";
+        return "default-src 'self'; script-src 'self' 'nonce-{$nonce}'; style-src 'self' https://fonts.googleapis.com https://fonts.bunny.net; font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self';";
     }
 
     /**

@@ -36,7 +36,7 @@ export default function Success({ orderNumber }) {
                 <div className="space-y-3">
                     <Link
                         href={route('returns.tracking')}
-                        className="w-full inline-flex justify-center py-3 px-4 border border-transparent shadow-sm text-sm font-bold rounded-lg text-white bg-[#05a060] hover:bg-[#04854f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#05a060] transition"
+                        className="w-full inline-flex justify-center py-3 px-4 border border-transparent shadow-sm text-sm font-bold rounded-lg text-white bg-[#048c4c] hover:bg-[#03733e] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#048c4c] transition"
                     >
                         Ver Seguimiento de mi Solicitud
                     </Link>

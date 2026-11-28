@@ -48,7 +48,7 @@ export default function Index({ tickets, filters, statuses }) {
             <Head title="Panel Administrativo — Tai Loy" />
 
             {/* Header */}
-            <header className="bg-[#05a060] shadow-md w-full">
+            <header className="bg-[#048c4c] shadow-md w-full">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
                     <img 
                         src="/logo2.webp" 
@@ -59,7 +59,7 @@ export default function Index({ tickets, filters, statuses }) {
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fbdb04] hover:bg-[#05a060] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#05a060] transition-colors duration-200"
+                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-[#048c4c] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#048c4c] transition-colors duration-200"
                     >
                         Cerrar Sesión
                     </Link>
@@ -69,7 +69,7 @@ export default function Index({ tickets, filters, statuses }) {
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
 
                 {/* Filtros */}
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-[#fbdb04] p-5 mb-6">
+                <div className="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-[#fcdc04] p-5 mb-6">
                     <h2 className="text-sm font-semibold text-gray-700 mb-4">Filtros de búsqueda</h2>
                     <form onSubmit={applyFilters} className="flex flex-wrap gap-4 items-end">
                         <div>
@@ -78,7 +78,7 @@ export default function Index({ tickets, filters, statuses }) {
                                 id="filter-status"
                                 value={form.status}
                                 onChange={e => updateFilter('status', e.target.value)}
-                                className="block w-48 rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#05a060] focus:border-[#05a060]"
+                                className="block w-48 rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c]"
                             >
                                 <option value="">Todos los estados</option>
                                 {statuses.map(s => (
@@ -94,7 +94,7 @@ export default function Index({ tickets, filters, statuses }) {
                                 type="date"
                                 value={form.date_from}
                                 onChange={e => updateFilter('date_from', e.target.value)}
-                                className="block rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#05a060] focus:border-[#05a060]"
+                                className="block rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c]"
                             />
                         </div>
 
@@ -105,14 +105,14 @@ export default function Index({ tickets, filters, statuses }) {
                                 type="date"
                                 value={form.date_to}
                                 onChange={e => updateFilter('date_to', e.target.value)}
-                                className="block rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#05a060] focus:border-[#05a060]"
+                                className="block rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c]"
                             />
                         </div>
 
                         <div className="flex gap-2">
                             <button
                                 type="submit"
-                                className="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fbdb04] hover:bg-[#05a060] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#05a060] transition-colors duration-200"
+                                className="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-[#048c4c] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#048c4c] transition-colors duration-200"
                             >
                                 Filtrar
                             </button>
@@ -128,7 +128,7 @@ export default function Index({ tickets, filters, statuses }) {
                 </div>
 
                 {/* Tabla */}
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-[#05a060] overflow-hidden">
+                <div className="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-[#048c4c] overflow-hidden">
                     <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
                         <h2 className="text-base font-semibold text-gray-900">
                             Solicitudes de Devolución
@@ -175,7 +175,7 @@ export default function Index({ tickets, filters, statuses }) {
                                             <td className="px-6 py-4 whitespace-nowrap text-right">
                                                 <Link
                                                     href={route('admin.tickets.show', ticket.ticket_id)}
-                                                    className="text-[#05a060] hover:text-[#04854f] text-sm font-medium underline"
+                                                    className="text-[#048c4c] hover:text-[#03733e] text-sm font-medium underline"
                                                 >
                                                     Ver detalle →
                                                 </Link>
@@ -197,7 +197,7 @@ export default function Index({ tickets, filters, statuses }) {
                                     preserveScroll
                                     className={`px-3 py-1 text-sm rounded-md border transition ${
                                         link.active
-                                            ? 'bg-[#05a060] text-white border-[#05a060]'
+                                            ? 'bg-[#048c4c] text-white border-[#048c4c]'
                                             : link.url
                                                 ? 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
                                                 : 'bg-white text-gray-400 border-gray-200 cursor-not-allowed'
