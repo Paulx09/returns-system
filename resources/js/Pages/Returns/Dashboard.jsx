@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useForm, Head, Link } from '@inertiajs/react';
+import PortalHeader from '@/Components/PortalHeader';
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_FILES_COUNT = 5;
@@ -98,42 +99,52 @@ export default function Dashboard({ order, reasons }) {
         && !hasInvalidTypeFile;
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
-            <Head title="Dashboard de Devoluciones - Tai Loy" />
+        <div className="min-h-dvh bg-gray-50 flex flex-col">
+            <Head title="Portal de Devoluciones - TL" />
 
-            {/* Header */}
-            <header className="bg-[#048c4c] shadow-md w-full">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-                    <img 
-                        src="/logo2.webp" 
-                        alt="Logo de Tai Loy" 
-                        className="h-10 w-auto object-contain" 
-                    />
-                    <Link 
-                        href={route('returns.logout')} 
-                        method="post" 
-                        as="button" 
-                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-[#048c4c] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#048c4c] transition-colors duration-200"
+            <PortalHeader
+                actions={
+                    <Link
+                        href={route('returns.logout')}
+                        method="post"
+                        as="button"
+                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transition-colors duration-200"
                     >
                         Cerrar Sesión
                     </Link>
-                </div>
-            </header>
+                }
+            />
 
-            <main className="flex-grow py-10">
+            <main className="flex-grow py-8 sm:py-10">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#fcdc04] border-b-4 border-b-[#048c4c] mb-8">
-                        <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
+                    <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#fcdc04] border-b-4 border-b-[#048c4c] mb-6">
+                        <div className="px-4 py-5 sm:px-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                             <div>
                                 <h1 className="text-lg leading-6 font-bold text-gray-900">Pedido #{order.order_number}</h1>
                                 <p className="mt-1 max-w-2xl text-sm text-gray-500">
                                     Fecha de compra: {new Date(order.order_date).toLocaleDateString()}
                                 </p>
                             </div>
-                            <div className="bg-[#fcdc04] text-[#002E6E] px-4 py-1 rounded-full font-bold text-sm shadow-sm">
+                            <div className="self-start sm:self-auto bg-[#fcdc04] text-[#002E6E] px-4 py-1 rounded-full font-bold text-sm shadow-sm">
                                 Elegible para Devolución
                             </div>
                         </div>
+                    </div>
+
+                    {/* Aviso de política de devoluciones */}
+                    <div
+                        role="note"
+                        className="mb-8 flex items-start sm:items-center gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-800 shadow-sm"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-white mt-0.5 sm:mt-0"
+                        >
+                            !
+                        </span>
+                        <p className="text-sm font-medium leading-snug text-left">
+                            <strong className="font-bold">Importante:</strong> Solo puedes registrar solicitudes de cambio o devolución dentro de los 7 días calendario posteriores a la recepción del pedido. Asegúrate de conservar empaques, etiquetas originales y comprobante de compra.
+                        </p>
                     </div>
 
                     <form onSubmit={submit} className="space-y-8" encType="multipart/form-data" noValidate>
@@ -165,7 +176,7 @@ export default function Dashboard({ order, reasons }) {
                                             </div>
 
                                             {isSelected && itemData && (
-                                                <div className="ml-8 mt-4 grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-6 bg-gray-50 p-4 rounded-md border border-gray-100">
+                                                <div className="ml-0 sm:ml-8 mt-4 grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-6 bg-gray-50 p-4 rounded-md border border-gray-100">
                                                     <div className="sm:col-span-2">
                                                         <label htmlFor={`quantity-${item.order_item_id}`} className="block text-xs font-semibold text-gray-700">Cantidad a devolver</label>
                                                         <input

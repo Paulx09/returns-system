@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import PortalHeader from '@/Components/PortalHeader';
 
 const ALLOWED_TRANSITIONS = {
     received:                   ['under_review', 'rejected'],
@@ -235,27 +236,21 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
     const isSubmitDisabled = processing || !data.new_status || (isCommentRequired && !data.comment.trim());
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
+        <div className="min-h-dvh bg-gray-50 flex flex-col">
             <Head title={`Ticket ${ticket.tracking_code} — Admin`} />
 
-            {/* Header */}
-            <header className="bg-[#048c4c] shadow-md w-full">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-                    <img 
-                        src="/logo1.webp" 
-                        alt="Tai Loy" 
-                        className="h-10 w-auto object-contain" 
-                    />
+            <PortalHeader
+                actions={
                     <Link
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-[#048c4c] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#048c4c] transition-colors duration-200"
+                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transition-colors duration-200"
                     >
                         Cerrar Sesión
                     </Link>
-                </div>
-            </header>
+                }
+            />
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 flex-grow">
 

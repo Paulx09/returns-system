@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useForm, Head, Link } from '@inertiajs/react';
 import { useLoginTransition } from '@/hooks/useLoginTransition';
 import LoginTransitionOverlay from '@/Components/LoginTransitionOverlay';
+import PortalHeader from '@/Components/PortalHeader';
 
 export default function Start() {
     const { transitionClass, isTransitioning, navigateWithTransition } = useLoginTransition();
@@ -25,46 +26,31 @@ export default function Start() {
     };
 
     return (
-        <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-gray-50 flex flex-col">
+        <div className="min-h-dvh lg:h-dvh lg:overflow-hidden bg-gray-50 flex flex-col">
             <Head title="Portal de Devoluciones y Seguimiento - Tai Loy" />
 
-            {/* Header simple */}
-            <header className="w-full bg-[#048c4c] shadow shrink-0">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
-                    <div className="flex items-center gap-4">
-                        <img
-                            src="/logo2.webp"
-                            alt="Logo de Tai Loy"
-                            className="h-10 w-auto object-contain"
-                        />
-                        <span aria-hidden="true" className="h-6 w-px bg-white/40" />
-                        <span className="text-sm sm:text-base font-semibold text-white tracking-wide">
-                            Atención al cliente
-                        </span>
-                    </div>
-                </div>
-            </header>
+            <PortalHeader />
 
             <LoginTransitionOverlay visible={isTransitioning} />
 
-            <main className={`flex-1 p-4 sm:p-6 flex flex-col justify-center items-center gap-5 lg:grid lg:grid-cols-9 lg:grid-rows-12 lg:gap-0 lg:p-0 ${transitionClass}`}>
+            <main className={`flex-1 w-full px-4 py-6 sm:px-6 sm:py-8 flex flex-col justify-center items-center gap-5 sm:gap-6 lg:grid lg:grid-cols-9 lg:grid-rows-12 lg:gap-0 lg:p-0 ${transitionClass}`}>
                 {/* Parte Superior (Filas 2 a 4, Columnas 4 a 6): Integrada con el fondo */}
-                <div className="w-full max-w-md lg:col-start-4 lg:col-end-7 lg:row-start-2 lg:row-end-5 lg:mx-auto flex flex-col items-center justify-center lg:justify-end text-center px-4 lg:pb-4 space-y-4">
+                <div className="w-full max-w-md lg:col-start-4 lg:col-end-7 lg:row-start-2 lg:row-end-5 lg:mx-auto flex flex-col items-center justify-center lg:justify-end text-center px-2 sm:px-4 lg:pb-4 space-y-2.5 sm:space-y-3 lg:space-y-4">
                     <img
                         src="/logo1.webp"
                         alt="Logo de Tai Loy"
-                        className="h-14 sm:h-16 w-auto object-contain drop-shadow-sm mb-4 mt-10"
+                        className="h-12 sm:h-14 lg:h-16 w-auto object-contain drop-shadow-sm lg:mb-4 lg:mt-10"
                     />
-                    <h1 className="text-[35px] sm:text-[35px] font-extrabold text-gray-800 tracking-tight leading-tight mb-4">
+                    <h1 className="text-2xl sm:text-3xl lg:text-[35px] font-extrabold text-gray-800 tracking-tight leading-tight lg:mb-4">
                         Portal de Devoluciones
                     </h1>
-                    <p className="text-[17px] text-gray-500 max-w-md mt-20">
+                    <p className="text-sm sm:text-base lg:text-[17px] text-gray-500 max-w-md">
                         Registra nuevas devoluciones y consulta el estado en tiempo real de tu solicitud de garantía.
                     </p>
                 </div>
 
             {/* Parte Inferior (Filas 5 a 10, Columnas 4 a 6): Container del Login */}
-            <section className="w-full max-w-[600px] lg:col-start-4 lg:col-end-7 lg:row-start-5 lg:row-end-11 lg:mx-auto lg:h-full bg-white shadow-2xl rounded-2xl overflow-y-auto flex flex-col justify-center border-8 border-t-[#fcdc04] border-r-[#fcdc04] border-b-[#048c4c] border-l-[#048c4c] px-8 py-7 sm:px-9">
+            <section className="w-full max-w-[600px] lg:col-start-4 lg:col-end-7 lg:row-start-5 lg:row-end-11 lg:mx-auto lg:h-full bg-white shadow-2xl rounded-2xl overflow-y-auto flex flex-col justify-center border-8 border-t-[#fcdc04] border-r-[#fcdc04] border-b-[#048c4c] border-l-[#048c4c] px-5 py-6 sm:px-8 sm:py-7 lg:px-9">
                 <div className="w-full flex flex-col justify-center space-y-4">
                     <div className="text-center">
                         <h2 className="text-[20px] font-extrabold text-gray-800 leading-snug">

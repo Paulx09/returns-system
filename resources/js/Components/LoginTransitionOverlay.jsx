@@ -4,7 +4,7 @@ export default function LoginTransitionOverlay({ visible }) {
             role="status"
             aria-live="polite"
             aria-hidden={!visible}
-            className={`fixed inset-0 top-16 z-40 flex flex-col items-center justify-center gap-4 bg-gray-50/85 backdrop-blur-[1px] transition-opacity duration-300 ease-in-out ${
+            className={`fixed inset-0 top-14 sm:top-16 z-40 flex flex-col items-center justify-center gap-4 bg-gray-50/85 backdrop-blur-[1px] transition-opacity duration-300 ease-in-out ${
                 visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
         >
