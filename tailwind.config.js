@@ -13,13 +13,13 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Google Sans"', 'system-ui', '-apple-system', 'sans-serif'],
             },
             colors: {
                 'tailoy': {
-                    'yellow': '#FFDD00',
+                    'yellow': '#fcdc04',
                     'blue': '#002E6E',
-                    'green': '#05A060',
+                    'green': '#048c4c',
                     'blue-light': '#00439E',
                     'blue-dark': '#001A40',
                     'red': '#E3001B',

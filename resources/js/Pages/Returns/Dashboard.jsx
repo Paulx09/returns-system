@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useForm, Head, Link } from '@inertiajs/react';
+import PortalHeader from '@/Components/PortalHeader';
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_FILES_COUNT = 5;
@@ -98,46 +99,56 @@ export default function Dashboard({ order, reasons }) {
         && !hasInvalidTypeFile;
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
-            <Head title="Dashboard de Devoluciones - Tai Loy" />
+        <div className="min-h-dvh bg-gray-50 flex flex-col">
+            <Head title="Portal de Devoluciones - TL" />
 
-            {/* Header */}
-            <header className="bg-[#05a060] shadow-md w-full">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-                    <img 
-                        src="/logo2.webp" 
-                        alt="Logo de Tai Loy" 
-                        className="h-10 w-auto object-contain" 
-                    />
-                    <Link 
-                        href={route('returns.logout')} 
-                        method="post" 
-                        as="button" 
-                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fbdb04] hover:bg-[#05a060] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#05a060] transition-colors duration-200"
+            <PortalHeader
+                actions={
+                    <Link
+                        href={route('returns.logout')}
+                        method="post"
+                        as="button"
+                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transition-colors duration-200"
                     >
                         Cerrar Sesión
                     </Link>
-                </div>
-            </header>
+                }
+            />
 
-            <main className="flex-grow py-10">
+            <main className="flex-grow py-8 sm:py-10">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#fbdb04] border-b-4 border-b-[#05a060] mb-8">
-                        <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
+                    <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#fcdc04] border-b-4 border-b-[#048c4c] mb-6">
+                        <div className="px-4 py-5 sm:px-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                             <div>
                                 <h1 className="text-lg leading-6 font-bold text-gray-900">Pedido #{order.order_number}</h1>
                                 <p className="mt-1 max-w-2xl text-sm text-gray-500">
                                     Fecha de compra: {new Date(order.order_date).toLocaleDateString()}
                                 </p>
                             </div>
-                            <div className="bg-[#fbdb04] text-[#002E6E] px-4 py-1 rounded-full font-bold text-sm shadow-sm">
+                            <div className="self-start sm:self-auto bg-[#fcdc04] text-[#002E6E] px-4 py-1 rounded-full font-bold text-sm shadow-sm">
                                 Elegible para Devolución
                             </div>
                         </div>
                     </div>
 
+                    {/* Aviso de política de devoluciones */}
+                    <div
+                        role="note"
+                        className="mb-8 flex items-start sm:items-center gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-800 shadow-sm"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-white mt-0.5 sm:mt-0"
+                        >
+                            !
+                        </span>
+                        <p className="text-sm font-medium leading-snug text-left">
+                            <strong className="font-bold">Importante:</strong> Solo puedes registrar solicitudes de cambio o devolución dentro de los 7 días calendario posteriores a la recepción del pedido. Asegúrate de conservar empaques, etiquetas originales y comprobante de compra.
+                        </p>
+                    </div>
+
                     <form onSubmit={submit} className="space-y-8" encType="multipart/form-data" noValidate>
-                        <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#05a060]">
+                        <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#048c4c]">
                             <div className="px-4 py-5 sm:px-6 border-b border-gray-200">
                                 <h2 className="text-lg leading-6 font-bold text-gray-900">1. Selecciona los productos</h2>
                                 <p className="mt-1 text-sm text-gray-500">Marca los productos que deseas devolver o reportar por garantía.</p>
@@ -156,7 +167,7 @@ export default function Dashboard({ order, reasons }) {
                                                     type="checkbox"
                                                     checked={isSelected}
                                                     onChange={() => handleItemToggle(item)}
-                                                    className="h-5 w-5 text-[#05a060] focus:ring-[#05a060] border-gray-300 rounded"
+                                                    className="h-5 w-5 text-[#048c4c] focus:ring-[#048c4c] border-gray-300 rounded"
                                                 />
                                                 <label htmlFor={`item-${item.order_item_id}`} className="ml-3 flex flex-col cursor-pointer">
                                                     <span className="text-sm font-bold text-gray-900">{item.product_name}</span>
@@ -165,7 +176,7 @@ export default function Dashboard({ order, reasons }) {
                                             </div>
 
                                             {isSelected && itemData && (
-                                                <div className="ml-8 mt-4 grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-6 bg-gray-50 p-4 rounded-md border border-gray-100">
+                                                <div className="ml-0 sm:ml-8 mt-4 grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-6 bg-gray-50 p-4 rounded-md border border-gray-100">
                                                     <div className="sm:col-span-2">
                                                         <label htmlFor={`quantity-${item.order_item_id}`} className="block text-xs font-semibold text-gray-700">Cantidad a devolver</label>
                                                         <input
@@ -177,7 +188,7 @@ export default function Dashboard({ order, reasons }) {
                                                             onChange={(e) => updateItemData(item.order_item_id, 'quantity', parseInt(e.target.value) || '')}
                                                             aria-invalid={errors[`items.${index}.quantity`] ? 'true' : 'false'}
                                                             aria-describedby={errors[`items.${index}.quantity`] ? `error-quantity-${item.order_item_id}` : undefined}
-                                                            className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-[#05a060] focus:border-[#05a060] sm:text-sm"
+                                                            className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c] sm:text-sm"
                                                         />
                                                     </div>
 
@@ -189,7 +200,7 @@ export default function Dashboard({ order, reasons }) {
                                                             onChange={(e) => updateItemData(item.order_item_id, 'return_reason_id', e.target.value)}
                                                             aria-invalid={errors[`items.${index}.return_reason_id`] ? 'true' : 'false'}
                                                             aria-describedby={errors[`items.${index}.return_reason_id`] ? `error-reason-${item.order_item_id}` : undefined}
-                                                            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#05a060] focus:border-[#05a060] sm:text-sm rounded-md"
+                                                            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#048c4c] focus:border-[#048c4c] sm:text-sm rounded-md"
                                                             required
                                                         >
                                                             <option value="">Seleccione...</option>
@@ -207,7 +218,7 @@ export default function Dashboard({ order, reasons }) {
                                                             onChange={(e) => updateItemData(item.order_item_id, 'condition', e.target.value)}
                                                             aria-invalid={errors[`items.${index}.condition`] ? 'true' : 'false'}
                                                             aria-describedby={errors[`items.${index}.condition`] ? `error-condition-${item.order_item_id}` : undefined}
-                                                            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#05a060] focus:border-[#05a060] sm:text-sm rounded-md"
+                                                            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#048c4c] focus:border-[#048c4c] sm:text-sm rounded-md"
                                                         >
                                                             <option value="sealed">Sellado / Intacto</option>
                                                             <option value="opened">Abierto / Usado</option>
@@ -229,7 +240,7 @@ export default function Dashboard({ order, reasons }) {
 
                         {data.items.length > 0 && (
                             <>
-                                <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#05a060] px-4 py-5 sm:px-6">
+                                <div className="bg-white shadow overflow-hidden sm:rounded-lg border-t-4 border-t-[#048c4c] px-4 py-5 sm:px-6">
                                     <h2 className="text-lg leading-6 font-bold text-gray-900 mb-4">2. Detalles adicionales y Evidencia</h2>
                                     
                                     <div className="space-y-6">
@@ -240,7 +251,7 @@ export default function Dashboard({ order, reasons }) {
                                                 id="customer_notes"
                                                 rows={3}
                                                 aria-describedby="customer_notes_help"
-                                                className="shadow-sm focus:ring-[#05a060] focus:border-[#05a060] block w-full sm:text-sm border-gray-300 rounded-md"
+                                                className="shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c] block w-full sm:text-sm border-gray-300 rounded-md"
                                                 value={data.customer_notes}
                                                 onChange={e => setData('customer_notes', e.target.value)}
                                             />
@@ -258,7 +269,7 @@ export default function Dashboard({ order, reasons }) {
                                                 onChange={handleEvidenceChange}
                                                 aria-invalid={clientEvidenceErrors.length > 0 || errors.evidences || Object.keys(errors).some(k => k.startsWith('evidences.')) ? 'true' : 'false'}
                                                 aria-describedby={`evidences_help ${errors.evidences || clientEvidenceErrors.length > 0 ? 'error-evidences' : ''}`}
-                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#05a060] file:text-white hover:file:bg-[#04854f]"
+                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#048c4c] file:text-white hover:file:bg-[#03733e]"
                                             />
 
                                             {data.evidences.length > 0 && (
@@ -334,7 +345,7 @@ export default function Dashboard({ order, reasons }) {
                                     <button
                                         type="submit"
                                         disabled={processing || !canSubmit}
-                                        className="inline-flex justify-center py-3 px-8 border border-transparent shadow-sm text-base font-bold rounded-md text-[#002E6E] bg-[#fbdb04] hover:bg-[#05a060] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#05a060] disabled:opacity-50 transition-colors duration-200"
+                                        className="inline-flex justify-center py-3 px-8 border border-transparent shadow-sm text-base font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-[#048c4c] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#048c4c] disabled:opacity-50 transition-colors duration-200"
                                     >
                                         {processing ? 'Enviando...' : 'Enviar Solicitud'}
                                     </button>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import PortalHeader from '@/Components/PortalHeader';
 
 const ALLOWED_TRANSITIONS = {
     received:                   ['under_review', 'rejected'],
@@ -44,7 +45,7 @@ function StatusBadge({ status }) {
     );
 }
 
-function SectionCard({ title, children, borderColorClass = "border-t-4 border-t-[#05a060]" }) {
+function SectionCard({ title, children, borderColorClass = "border-t-4 border-t-[#048c4c]" }) {
     return (
         <div className={`bg-white rounded-lg shadow-sm border border-gray-200 ${borderColorClass} overflow-hidden`}>
             <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
@@ -117,7 +118,7 @@ function EvidenceModal({ evidence, onClose }) {
             onClick={onClose}
         >
             <div
-                className="bg-white rounded-xl shadow-2xl max-w-4xl w-full overflow-hidden border-t-4 border-t-[#fbdb04] flex flex-col max-h-[90vh]"
+                className="bg-white rounded-xl shadow-2xl max-w-4xl w-full overflow-hidden border-t-4 border-t-[#fcdc04] flex flex-col max-h-[90vh]"
                 onClick={e => e.stopPropagation()}
             >
                 <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
@@ -168,7 +169,7 @@ function EvidenceModal({ evidence, onClose }) {
                         <a
                             href={downloadUrl}
                             download={evidence.file_name}
-                            className="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-md text-[#002E6E] bg-[#fbdb04] hover:bg-[#05a060] hover:text-white transition-colors"
+                            className="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-[#048c4c] hover:text-white transition-colors"
                         >
                             Descargar archivo
                         </a>
@@ -235,27 +236,21 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
     const isSubmitDisabled = processing || !data.new_status || (isCommentRequired && !data.comment.trim());
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
+        <div className="min-h-dvh bg-gray-50 flex flex-col">
             <Head title={`Ticket ${ticket.tracking_code} — Admin`} />
 
-            {/* Header */}
-            <header className="bg-[#05a060] shadow-md w-full">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-                    <img 
-                        src="/logo1.webp" 
-                        alt="Tai Loy" 
-                        className="h-10 w-auto object-contain" 
-                    />
+            <PortalHeader
+                actions={
                     <Link
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fbdb04] hover:bg-[#05a060] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#05a060] transition-colors duration-200"
+                        className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-bold rounded-md text-[#002E6E] bg-[#fcdc04] hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transition-colors duration-200"
                     >
                         Cerrar Sesión
                     </Link>
-                </div>
-            </header>
+                }
+            />
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 flex-grow">
 
@@ -264,7 +259,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                     <div className="flex items-center gap-3">
                         <Link
                             href={route('admin.tickets.index')}
-                            className="text-[#05a060] hover:text-[#04854f] text-sm font-semibold flex items-center gap-1"
+                            className="text-[#048c4c] hover:text-[#03733e] text-sm font-semibold flex items-center gap-1"
                         >
                             ← Volver al listado
                         </Link>
@@ -287,7 +282,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                     <div className="lg:col-span-2 space-y-6">
 
                         {/* Datos del pedido */}
-                        <SectionCard title="Información del Pedido" borderColorClass="border-t-4 border-t-[#fbdb04]">
+                        <SectionCard title="Información del Pedido" borderColorClass="border-t-4 border-t-[#fcdc04]">
                             <dl className="grid grid-cols-2 gap-4">
                                 <div>
                                     <dt className="text-xs text-gray-500 font-medium">N° de Pedido</dt>
@@ -303,7 +298,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                 </div>
                                 <div>
                                     <dt className="text-xs text-gray-500 font-medium">Código de Ticket</dt>
-                                    <dd className="mt-1 text-sm font-mono font-semibold text-[#05a060]">{ticket.tracking_code}</dd>
+                                    <dd className="mt-1 text-sm font-mono font-semibold text-[#048c4c]">{ticket.tracking_code}</dd>
                                 </div>
                                 <div>
                                     <dt className="text-xs text-gray-500 font-medium">Fecha de Solicitud</dt>
@@ -367,7 +362,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                                 <button
                                                     type="button"
                                                     onClick={() => setSelectedEvidence(ev)}
-                                                    className="flex items-center gap-2 text-sm text-[#05a060] hover:text-[#04854f] hover:underline font-medium min-w-0 text-left"
+                                                    className="flex items-center gap-2 text-sm text-[#048c4c] hover:text-[#03733e] hover:underline font-medium min-w-0 text-left"
                                                 >
                                                     <span className="text-lg">📎</span>
                                                     <span className="truncate">{ev.file_name}</span>
@@ -376,7 +371,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                                     href={downloadUrl}
                                                     download={ev.file_name}
                                                     aria-label={`Descargar ${ev.file_name}`}
-                                                    className="shrink-0 text-xs font-semibold text-[#002E6E] hover:underline px-2 py-1 rounded bg-[#fbdb04]/40 hover:bg-[#fbdb04]"
+                                                    className="shrink-0 text-xs font-semibold text-[#002E6E] hover:underline px-2 py-1 rounded bg-[#fcdc04]/40 hover:bg-[#fcdc04]"
                                                 >
                                                     Descargar
                                                 </a>
@@ -395,7 +390,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                 <ol className="relative border-l border-gray-200 ml-2 space-y-4">
                                     {ticket.status_history.map(entry => (
                                         <li key={entry.history_id} className="ml-4">
-                                            <div className="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-[#05a060] border-2 border-white" />
+                                            <div className="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-[#048c4c] border-2 border-white" />
                                             <div>
                                                 <StatusBadge status={entry.new_status} />
                                                 <p className="text-xs text-gray-400 mt-1">
@@ -415,7 +410,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                         </SectionCard>
 
                         {/* Formulario de cambio de estado */}
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-[#05a060] overflow-hidden">
+                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-[#048c4c] overflow-hidden">
                             <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
                                 <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">Actualizar Estado</h2>
                             </div>
@@ -429,7 +424,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                         value={data.new_status}
                                         onChange={e => setData('new_status', e.target.value)}
                                         required
-                                        className="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#05a060] focus:border-[#05a060]"
+                                        className="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c]"
                                     >
                                         <option value="">Seleccione...</option>
                                         {availableStatuses.map(s => (
@@ -461,7 +456,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                         onChange={e => setData('comment', e.target.value)}
                                         required={isCommentRequired}
                                         placeholder={isCommentRequired ? 'Explique el motivo...' : 'Observaciones adicionales...'}
-                                        className="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#05a060] focus:border-[#05a060]"
+                                        className="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:ring-[#048c4c] focus:border-[#048c4c]"
                                     />
                                     {errors.comment && (
                                         <p className="mt-1 text-xs text-red-600">{errors.comment}</p>
@@ -471,7 +466,7 @@ export default function Show({ ticket, statuses = [], allowed_transitions, auth 
                                 <button
                                     type="submit"
                                     disabled={isSubmitDisabled}
-                                    className="w-full py-2.5 px-4 bg-[#fbdb04] text-[#002E6E] text-sm font-bold rounded-md hover:bg-[#05a060] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
+                                    className="w-full py-2.5 px-4 bg-[#fcdc04] text-[#002E6E] text-sm font-bold rounded-md hover:bg-[#048c4c] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
                                 >
                                     {processing ? 'Guardando...' : 'Actualizar Estado'}
                                 </button>
