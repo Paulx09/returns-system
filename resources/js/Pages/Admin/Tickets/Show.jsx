@@ -208,7 +208,7 @@ function EvidenceModal({ evidence, onClose }) {
 export default function Show({ ticket, statuses = [], allowed_transitions, auth }) {
     const commentRequired = ['rejected', 'more_information_requested'];
     const [selectedEvidence, setSelectedEvidence] = useState(null);
-    const page = typeof usePage === 'function' ? usePage() : null;
+    const page = usePage();
     const currentUser = auth?.user ?? page?.props?.auth?.user;
     const isAdmin = currentUser?.role === 'admin';
 

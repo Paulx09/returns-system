@@ -1,5 +1,5 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { router, useForm } from '@inertiajs/react';
@@ -18,11 +18,13 @@ vi.mock('@inertiajs/react', () => ({
     router: {
         get: vi.fn(),
         on: vi.fn(),
+        visit: vi.fn(),
     },
 }));
 
 afterEach(() => {
     cleanup();
+    vi.useRealTimers();
 });
 
 const order = {
@@ -110,6 +112,22 @@ describe('Returns/Start', () => {
 
         expect(screen.queryByRole('tab', { name: 'Con Código de Seguimiento' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Código de Seguimiento')).not.toBeInTheDocument();
+    });
+
+    it('navigates to admin tickets through the login transition', () => {
+        vi.useFakeTimers();
+        configureForm({ order_number: '', customer_dni: '' });
+        render(<Start />);
+
+        fireEvent.click(screen.getByRole('link', { name: 'Acceso Administrativo' }));
+
+        expect(router.visit).not.toHaveBeenCalled();
+
+        act(() => {
+            vi.advanceTimersByTime(1500);
+        });
+
+        expect(router.visit).toHaveBeenCalledWith('/admin/tickets');
     });
 
     it('blocks submission on client and displays error when DNI is not 8 numeric digits', async () => {
