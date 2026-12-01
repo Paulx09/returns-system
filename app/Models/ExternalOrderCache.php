@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property bool|null $active_return_ticket_exists
+ * @use HasFactory<ExternalOrderCacheFactory>
+ */
 class ExternalOrderCache extends Model
 {
     /** @use HasFactory<ExternalOrderCacheFactory> */

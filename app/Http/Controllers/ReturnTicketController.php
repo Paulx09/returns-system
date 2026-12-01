@@ -31,6 +31,7 @@ class ReturnTicketController extends Controller
     {
         $orderId = $request->session()->get('customer_order_id');
 
+        /** @var ExternalOrderCache $order */
         $order = ExternalOrderCache::with('orderItems')
             ->withExists('activeReturnTicket')
             ->findOrFail($orderId);
@@ -74,6 +75,7 @@ class ReturnTicketController extends Controller
                 ->with('error', 'Ya existe una solicitud de devolución en trámite para este pedido.');
         }
 
+        /** @var ExternalOrderCache $order */
         $order = ExternalOrderCache::with('orderItems')->findOrFail($orderId);
 
         if (!$this->orderService->isWithinReturnPeriod($order, 7)) {
@@ -195,6 +197,7 @@ class ReturnTicketController extends Controller
     public function success(Request $request): Response
     {
         $orderId = $request->session()->get('customer_order_id');
+        /** @var ExternalOrderCache|null $order */
         $order = $orderId ? ExternalOrderCache::find($orderId) : null;
 
         return Inertia::render('Returns/Success', [
@@ -205,6 +208,7 @@ class ReturnTicketController extends Controller
     public function tracking(Request $request): Response|RedirectResponse
     {
         $orderId = $request->session()->get('customer_order_id');
+        /** @var ExternalOrderCache $order */
         $order = ExternalOrderCache::findOrFail($orderId);
 
         $ticket = ReturnTicket::where('order_id', $orderId)
