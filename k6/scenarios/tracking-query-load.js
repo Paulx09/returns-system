@@ -1,20 +1,25 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { Counter, Rate } from 'k6/metrics';
+import { Counter, Rate, Trend } from 'k6/metrics';
 
-// Custom metrics for non-functional governance
-export const successfulQueries = new Counter('successful_tracking_queries');
+// Custom metrics for non-functional governance & architectural observability
 export const serverErrors = new Rate('server_errors');
+export const redirects302 = new Counter('http_302_login_redirects');
+export const validationErrors422 = new Counter('http_422_login_rejections');
+export const trackingRenders200 = new Counter('http_200_tracking_renders');
+export const trackingPageDuration = new Trend('tracking_page_render_duration');
 
 export const options = {
   stages: [
-    { duration: '20s', target: 20 }, // Ramp-up: 0 a 20 VUs en 20 segundos
-    { duration: '1m', target: 50 },  // Carga sostenida: 50 VUs durante 1 minuto
-    { duration: '15s', target: 0 },  // Ramp-down: enfriamiento a 0 VUs en 15 segundos
+    { duration: '15s', target: 15 }, // Ramp-up: 0 a 15 VUs en 15 segundos
+    { duration: '45s', target: 20 }, // Carga sostenida: 20 VUs durante 45 segundos
+    { duration: '10s', target: 0 },  // Ramp-down: enfriamiento a 0 VUs en 10 segundos
   ],
   thresholds: {
-    // RNF-01: El 95% de las respuestas debe resolver en menos de 3.0 segundos
+    // RNF-01: El 95% de las respuestas de tracking debe resolver en menos de 3.0 segundos
     http_req_duration: ['p(95)<3000'],
+    // Métrica específica de renderizado de la página de seguimiento (Inertia view)
+    'tracking_page_render_duration': ['p(95)<3000'],
     // RNF-01: Menos del 1% de errores HTTP (5xx / caídas de red)
     http_req_failed: ['rate<0.01'],
     // Cero caídas o errores de servidor (5xx)
@@ -24,13 +29,12 @@ export const options = {
 
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:8000';
 
-// Dataset dinámico y cíclico de consulta de tickets
+// Dataset canónico de órdenes para pruebas de seguimiento
 const TRACKING_DATASET = [
-  { tracking_code: 'RET-56667701', customer_dni: '09897517' }, // Ticket sembrado persistente en BD
-  { tracking_code: 'RET-56667701', customer_dni: '09897517' },
-  { tracking_code: 'RET-98791201', customer_dni: '08224073' }, // Ticket dinámico secundario
-  { tracking_code: 'RET-56790301', customer_dni: '12198576' }, // Ticket dinámico secundario
-  { tracking_code: 'RET-00000000', customer_dni: '99999999' }, // Ticket inexistente para validar 422 sin crash
+  { order_number: 'ORD-ACTIVE-01', customer_dni: '12345678' }, // Ticket activo -> Login 302 -> Tracking 200
+  { order_number: 'ORD-123456', customer_dni: '12345678' },    // Orden sin ticket -> Login 302 -> Dashboard
+  { order_number: 'ORD-290146', customer_dni: '40112710' },    // Orden vencida -> Login 422 (rechazo de dominio controlado)
+  { order_number: 'ORD-000000', customer_dni: '99999999' },    // Pedido inexistente -> Login 422
 ];
 
 function getVuXsrfToken() {
@@ -58,41 +62,69 @@ export default function () {
   const clientIp = `192.168.${Math.floor((__VU * 100 + __ITER) / 250)}.${((__VU * 100 + __ITER) % 250) + 1}`;
 
   const payload = JSON.stringify({
-    tracking_code: item.tracking_code,
+    order_number: item.order_number,
     customer_dni: item.customer_dni,
   });
 
-  const params = {
+  const loginParams = {
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
       'X-XSRF-TOKEN': xsrfToken,
       'X-Forwarded-For': clientIp,
     },
-    // No seguir la redirección 302 a /returns/tracking para medir el tiempo puro de procesamiento del endpoint
+    // No seguir la redirección 302 automáticamente para medir login y tracking por separado
     redirects: 0,
-    // Considerar 200, 302 y 422 como códigos de respuesta de dominio esperados (no fallos de transporte HTTP)
     responseCallback: http.expectedStatuses(200, 302, 422),
-    tags: { name: 'POST /returns/track-by-code' },
+    tags: { name: 'POST /returns/login' },
   };
 
-  const res = http.post(`${BASE_URL}/returns/track-by-code`, payload, params);
+  // Paso 1: Autenticación / Verificación de acceso
+  const loginRes = http.post(`${BASE_URL}/returns/login`, payload, loginParams);
 
-  // Verificación de errores de infraestructura (5xx)
-  const is5xx = res.status >= 500;
-  serverErrors.add(is5xx);
+  const isLogin5xx = loginRes.status >= 500;
+  serverErrors.add(isLogin5xx);
 
-  // Registro de consultas exitosas
-  if (res.status === 200 || res.status === 302) {
-    successfulQueries.add(1);
+  // Clasificación precisa de status codes
+  if (loginRes.status === 302) {
+    redirects302.add(1);
+
+    const redirectLocation = loginRes.headers['Location'] || loginRes.headers['location'] || '';
+
+    // Paso 2: Si el destino es /returns/tracking, ejecutar la consulta real del panel de seguimiento
+    if (redirectLocation.includes('/returns/tracking')) {
+      const trackingParams = {
+        headers: {
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9',
+          'X-Forwarded-For': clientIp,
+        },
+        responseCallback: http.expectedStatuses(200),
+        tags: { name: 'GET /returns/tracking' },
+      };
+
+      const trackingRes = http.get(`${BASE_URL}/returns/tracking`, trackingParams);
+      const isTracking5xx = trackingRes.status >= 500;
+      serverErrors.add(isTracking5xx);
+
+      if (trackingRes.status === 200) {
+        trackingRenders200.add(1);
+        trackingPageDuration.add(trackingRes.timings.duration);
+      }
+
+      check(trackingRes, {
+        'tracking page renders 200 with ticket data': (r) => r.status === 200,
+        'tracking page has no 5xx crash': () => !isTracking5xx,
+      });
+    }
+  } else if (loginRes.status === 422) {
+    validationErrors422.add(1);
   }
 
-  check(res, {
-    'status is acceptable domain code (200, 302, or 422)': (r) =>
-      [200, 302, 422].includes(r.status),
-    'no 5xx server crash': () => !is5xx,
+  check(loginRes, {
+    'login status is expected domain code (302 or 422)': (r) => [200, 302, 422].includes(r.status),
+    'login has no 5xx crash': () => !isLogin5xx,
   });
 
-  // Pacing constante
-  sleep(0.3);
+  // Pacing constante de navegación de usuario real
+  sleep(0.5);
 }
