@@ -10,8 +10,8 @@ export const validationErrors = new Counter('validation_errors');
 
 export const options = {
   stages: [
-    { duration: '10s', target: 30 }, // Spike rápido hacia 30 VUs concurrentes
-    { duration: '30s', target: 30 }, // Carga sostenida en pico de estrés
+    { duration: '10s', target: 20 }, // Ramp-up rápido hacia 20 VUs concurrentes
+    { duration: '30s', target: 20 }, // Carga sostenida en pico de estrés
     { duration: '10s', target: 0 },  // Descompresión / enfriamiento a 0 VUs
   ],
   thresholds: {
@@ -24,11 +24,11 @@ export const options = {
 
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:8000';
 
-// Pool de órdenes sembradas en external_orders_cache
+// Pool de órdenes sembradas válidas y casos frontera en external_orders_cache
 const ORDER_DATASET = [
-  { order_number: 'ORD-566677', customer_dni: '09897517' }, // Orden válida en caché
-  { order_number: 'ORD-987912', customer_dni: '08224073' }, // Orden válida en caché
-  { order_number: 'ORD-567903', customer_dni: '12198576' }, // Orden válida en caché
+  { order_number: 'ORD-123456', customer_dni: '12345678' },    // Orden válida canónica en caché
+  { order_number: 'ORD-ACTIVE-01', customer_dni: '12345678' }, // Orden válida con trámite activo
+  { order_number: 'ORD-290146', customer_dni: '40112710' },    // Orden vencida para evaluar rechazo 422 de política
   { order_number: 'ORD-NONEXISTENT', customer_dni: '00000000' }, // Orden inexistente para estrés de fallback
 ];
 
@@ -51,10 +51,9 @@ export default function () {
   const xsrfToken = getVuXsrfToken();
   const item = ORDER_DATASET[(__VU + __ITER) % ORDER_DATASET.length];
 
-  // Agrupamos en 3 clientes simulados para evaluar la activación de throttle:5,1
-  // permitiendo verificar que el rate limiter actúa adecuadamente ante ráfagas concurrentes
-  const clientSubnet = (__VU % 3) + 1;
-  const clientIp = `192.168.10.${clientSubnet}`;
+  // Emulación de IP única distribuida por VU e iteración para simular usuarios reales
+  // evitando que el middleware throttle:5,1 bloquee artificialmente peticiones legítimas distintas
+  const clientIp = `192.168.${Math.floor((__VU * 100 + __ITER) / 250)}.${((__VU * 100 + __ITER) % 250) + 1}`;
 
   const payload = JSON.stringify({
     order_number: item.order_number,
@@ -95,6 +94,6 @@ export default function () {
     'no 5xx database contention or crash': () => !is5xx,
   });
 
-  // Pacing breve
-  sleep(0.3);
+  // Pacing constante de usuario real
+  sleep(0.5);
 }

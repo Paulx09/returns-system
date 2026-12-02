@@ -22,11 +22,14 @@ export default defineConfig({
             'resources/js/__tests__/**/*.test.{js,jsx}',
             'resources/js/Pages/**/__tests__/**/*.test.{js,jsx}',
         ],
-        // Cobertura V8 delimitada a las vistas transaccionales del módulo de devoluciones
+        // Cobertura V8 de las vistas transaccionales y del detalle administrativo
         coverage: {
             provider: 'v8',
-            reporter: ['text', 'html'],
-            include: ['resources/js/Pages/Returns/**/*.jsx'],
+            reporter: ['text', 'html', 'lcov'],
+            include: [
+                'resources/js/Pages/Returns/**/*.jsx',
+                'resources/js/Pages/Admin/Tickets/Show.jsx',
+            ],
             exclude: ['resources/js/Pages/Returns/Success.jsx'],
         },
     },

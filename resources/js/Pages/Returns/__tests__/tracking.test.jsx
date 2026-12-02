@@ -222,16 +222,16 @@ describe('Tracking Component (White-Box & Branch Coverage Suite)', () => {
             );
         });
 
-        it('hides new request button and shows expired period notice when return window elapsed', () => {
+        it('hides new request button and shows expired period notice when return window elapsed for rejected and closed', () => {
             configureForm();
-            const ticket = {
+            const ticketRejected = {
                 ...mockBaseTicket,
                 current_status: 'rejected',
             };
 
-            render(
+            const { unmount } = render(
                 <Tracking
-                    ticket={ticket}
+                    ticket={ticketRejected}
                     order={mockOrder}
                     canCreateNewReturn={false}
                     returnPeriodExpired={true}
@@ -240,6 +240,31 @@ describe('Tracking Component (White-Box & Branch Coverage Suite)', () => {
 
             expect(screen.queryByRole('link', { name: 'Abrir nueva solicitud de devolución' })).not.toBeInTheDocument();
             expect(screen.getByText(/plazo máximo de 7 días desde tu compra ha vencido/i)).toBeVisible();
+            unmount();
+
+            // Closed status expired notice (line 391)
+            const ticketClosed = {
+                ...mockBaseTicket,
+                current_status: 'closed',
+            };
+
+            render(
+                <Tracking
+                    ticket={ticketClosed}
+                    order={mockOrder}
+                    canCreateNewReturn={false}
+                    returnPeriodExpired={true}
+                />
+            );
+
+            expect(screen.queryByRole('link', { name: 'Abrir nueva solicitud de devolución' })).not.toBeInTheDocument();
+            expect(screen.getByText(/plazo máximo de 7 días desde tu compra ha vencido/i)).toBeVisible();
+        });
+
+        it('renders fallback dash when order or order_number is missing', () => {
+            configureForm();
+            render(<Tracking ticket={mockBaseTicket} order={null} />);
+            expect(screen.getByText('Pedido —')).toBeVisible();
         });
     });
 
